@@ -10,7 +10,7 @@ You need macOS 14 or later and Apple's Command Line Tools (`xcode-select --insta
 ```bash
 bash scripts/test.sh                 # tests
 bash scripts/build-app.sh --native   # dist/ThermoPeek.app for this Mac
-bash scripts/build-app.sh            # Apple silicon and Intel, plus dist/ThermoPeek.zip
+bash scripts/build-app.sh            # Apple silicon and Intel, plus dist/ThermoPeek.zip and .dmg
 swift scripts/make-icon.swift        # redraw the icon after changing that script
 ```
 
@@ -23,9 +23,9 @@ Pull requests must pass the tests and build without compiler warnings. The versi
 | `Sources/CSensors` | C code that reads the sensors |
 | `Sources/ThermoPeekCore` | Sampling, data models and logic, without any interface code |
 | `Sources/ThermoPeek` | The menu bar app |
-| `Tests` | Tests for `ThermoPeekCore` |
+| `Tests` | Tests for the core and the app |
 | `Resources` | `Info.plist` and the icon |
-| `scripts` | Build, install, test and icon scripts |
+| `scripts` | Build, test and icon scripts |
 
 Visible text exists in English and Vietnamese. If you only speak one of them, say so in the pull request and someone
 will help with the other.
@@ -44,3 +44,12 @@ Every chip names its sensors differently, and Apple documents none of it.
 4. Add a case to `Tests/ThermoPeekCoreTests/ChipTests.swift`, run the tests, and paste both outputs in the pull request.
 
 Not comfortable with code? Open an issue with the two outputs. That is the hard part.
+
+## Releasing
+
+Change `VERSION`, push, then build and publish. `install.sh` and the README download from the latest release, so keep both file names.
+
+```bash
+bash scripts/build-app.sh
+gh release create "v$(cat VERSION)" dist/ThermoPeek.dmg dist/ThermoPeek.zip --generate-notes
+```

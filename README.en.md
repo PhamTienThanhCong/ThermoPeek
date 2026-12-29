@@ -22,29 +22,23 @@ Your Mac's CPU temperature in the menu bar, readable at a glance. Free and open 
 
 ## Install
 
-You need macOS 14 or later, on Apple silicon or Intel.
+You need macOS 14 or later, on Apple silicon or Intel. Pick one of the two ways.
 
-1. Open Terminal and run this to install Apple's developer tools (only once):
+### 1. One line, the quickest
 
-   ```bash
-   xcode-select --install
-   ```
-
-   Click **Install** in the window that appears and wait a few minutes until it has finished. If Terminal says they are already installed, go on to step 2.
-
-2. Paste this into Terminal and press Return:
-
-   ```bash
-   git clone https://github.com/PhamTienThanhCong/ThermoPeek.git && bash ThermoPeek/scripts/install.sh
-   ```
-
-ThermoPeek goes into your Applications folder and opens. The first time, its panel opens too.
-
-To update later, open Terminal and run:
+Open **Terminal**, paste this and press Return:
 
 ```bash
-git -C ThermoPeek pull && bash ThermoPeek/scripts/install.sh
+curl -fsSL https://raw.githubusercontent.com/PhamTienThanhCong/ThermoPeek/main/install.sh | bash
 ```
+
+ThermoPeek opens a few seconds later. To update, run the same line again.
+
+### 2. Download and drag
+
+1. **[Download ThermoPeek.dmg](https://github.com/PhamTienThanhCong/ThermoPeek/releases/latest/download/ThermoPeek.dmg)**, open it and drag ThermoPeek to Applications.
+2. Open ThermoPeek. macOS warns you because the app is not notarised by Apple: click **Done**, not **Move to Trash**.
+3. Go to **System Settings > Privacy & Security**, scroll down to **Security**, click **Open Anyway** and confirm. You do this once for each copy you download.
 
 ## Pin to the menu bar
 
@@ -84,7 +78,8 @@ PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/C
 ## Build from source
 
 ```bash
-bash scripts/build-app.sh            # dist/ThermoPeek.app and dist/ThermoPeek.zip for Apple silicon and Intel
+./install.sh --from-source           # build it and install it
+bash scripts/build-app.sh            # dist/ThermoPeek.app, .zip and .dmg for Apple silicon and Intel
 bash scripts/build-app.sh --native   # this Mac only, faster
 bash scripts/test.sh                 # run the tests
 ```

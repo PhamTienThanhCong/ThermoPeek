@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds dist/ThermoPeek.app from source.
-#   scripts/build-app.sh            for Apple silicon and Intel, plus dist/ThermoPeek.zip to share
-#   scripts/build-app.sh --native   for this Mac only: faster, no zip
+#   scripts/build-app.sh            for Apple silicon and Intel, plus dist/ThermoPeek.zip and .dmg to share
+#   scripts/build-app.sh --native   for this Mac only: faster, nothing to share
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -28,11 +28,12 @@ fi
 
 app=dist/ThermoPeek.app
 zip=dist/ThermoPeek.zip
+dmg=dist/ThermoPeek.dmg
 work=.build-app
 binary=$app/Contents/MacOS/ThermoPeek
 
 # Removed first, so a failed build never leaves an old app that looks new.
-rm -rf "$app" "$zip"
+rm -rf "$app" "$zip" "$dmg"
 mkdir -p "$work" "$app/Contents/MacOS" "$app/Contents/Resources"
 
 # One `swift build --arch arm64 --arch x86_64` needs full Xcode. Separate builds do not, and they
@@ -84,4 +85,17 @@ echo "Built $app ($(lipo -archs "$binary"))"
 if [[ "${1:-}" != --native ]]; then
     ditto -c -k --norsrc --keepParent "$app" "$zip"
     echo "Built $zip"
+
+    # Opens as a window with the app next to a shortcut to Applications.
+    rm -rf "$work/dmg"
+    mkdir "$work/dmg"
+    ditto "$app" "$work/dmg/ThermoPeek.app"
+    ln -s /Applications "$work/dmg/Applications"
+    # hdiutil sometimes reports "Resource busy" while Spotlight looks at the new disk.
+    for attempt in 1 2 3; do
+        hdiutil create -quiet -ov -volname ThermoPeek -srcfolder "$work/dmg" -format UDZO "$dmg" && break
+        (( attempt < 3 )) || fail "could not create $dmg"
+        sleep 2
+    done
+    echo "Built $dmg"
 fi

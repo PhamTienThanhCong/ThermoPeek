@@ -22,29 +22,23 @@ Xem nhiệt độ CPU của máy Mac ngay trên thanh menu, liếc một cái l�
 
 ## Cách cài
 
-Cần macOS 14 trở lên, chip Apple hoặc Intel.
+Cần macOS 14 trở lên, chip Apple hoặc Intel. Chọn một trong hai cách.
 
-1. Mở ứng dụng Terminal và chạy lệnh dưới đây để cài công cụ của Apple (chỉ làm một lần):
+### Cách 1: một dòng lệnh, nhanh nhất
 
-   ```bash
-   xcode-select --install
-   ```
-
-   Bấm **Cài đặt** trong cửa sổ hiện ra và đợi cài xong, mất vài phút. Nếu Terminal báo đã cài rồi (already installed), làm tiếp bước 2.
-
-2. Dán lệnh này vào Terminal rồi nhấn Return:
-
-   ```bash
-   git clone https://github.com/PhamTienThanhCong/ThermoPeek.git && bash ThermoPeek/scripts/install.sh
-   ```
-
-ThermoPeek được cài vào thư mục Ứng dụng rồi tự mở, lần đầu có hiện sẵn bảng chỉ số.
-
-Muốn cập nhật lên bản mới, mở Terminal và chạy:
+Mở ứng dụng **Terminal**, dán dòng này rồi nhấn Return:
 
 ```bash
-git -C ThermoPeek pull && bash ThermoPeek/scripts/install.sh
+curl -fsSL https://raw.githubusercontent.com/PhamTienThanhCong/ThermoPeek/main/install.sh | bash
 ```
+
+Vài giây sau ThermoPeek tự mở. Muốn cập nhật, chạy lại đúng dòng này.
+
+### Cách 2: tải về rồi kéo thả
+
+1. **[Tải ThermoPeek.dmg](https://github.com/PhamTienThanhCong/ThermoPeek/releases/latest/download/ThermoPeek.dmg)**, mở ra rồi kéo ThermoPeek vào Applications.
+2. Mở ThermoPeek. macOS sẽ cảnh báo vì ứng dụng chưa được Apple công chứng: bấm **Xong**, đừng bấm **Chuyển vào Thùng rác**.
+3. Vào **Cài đặt hệ thống > Quyền riêng tư & Bảo mật**, kéo xuống phần **Bảo mật**, bấm **Vẫn mở** rồi xác nhận. Chỉ phải làm một lần cho mỗi bản tải về.
 
 ## Ghim lên thanh menu
 
@@ -84,7 +78,8 @@ PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/C
 ## Dành cho lập trình viên
 
 ```bash
-bash scripts/build-app.sh            # dist/ThermoPeek.app và dist/ThermoPeek.zip cho cả chip Apple và Intel
+./install.sh --from-source           # tự build rồi cài
+bash scripts/build-app.sh            # dist/ThermoPeek.app, .zip và .dmg cho cả chip Apple và Intel
 bash scripts/build-app.sh --native   # chỉ cho máy này, nhanh hơn
 bash scripts/test.sh                 # chạy kiểm thử
 ```

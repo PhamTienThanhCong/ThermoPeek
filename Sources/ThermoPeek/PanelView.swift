@@ -17,6 +17,9 @@ struct PanelView: View {
         }
         .frame(width: Self.width)
         .fixedSize()
+        // A popover is see-through, and over a dark window that turns the small grey text unreadable.
+        // The negative padding carries the colour into the arrow.
+        .background(Color(nsColor: .textBackgroundColor).padding(-40))
     }
 }
 
