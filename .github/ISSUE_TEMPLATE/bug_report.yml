@@ -1,0 +1,29 @@
+name: Bug report / Báo lỗi
+description: Something is wrong, or a temperature is missing / Có lỗi, hoặc thiếu nhiệt độ
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / Chuyện gì xảy ra?
+      description: What did you see, and what did you expect? / Bạn thấy gì, và bạn mong đợi gì?
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS / Máy Mac và macOS
+      description: Apple menu > About This Mac / Menu Apple > Giới thiệu về máy Mac này
+      placeholder: MacBook Air M4, macOS 26.6
+    validations:
+      required: true
+  - type: textarea
+    id: sensors
+    attributes:
+      label: Sensor list / Danh sách cảm biến
+      description: |
+        Run this in Terminal and paste everything it prints. / Chạy lệnh này trong Terminal và dán toàn bộ kết quả.
+        `PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/Contents/MacOS ThermoPeek --sensors`
+      render: text
+    validations:
+      required: true
