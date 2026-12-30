@@ -47,7 +47,8 @@ Not comfortable with code? Open an issue with the two outputs. That is the hard 
 
 ## Releasing
 
-Change `VERSION`, push, then build and publish. `install.sh` and the README download from the latest release, so keep both file names.
+Install the build and click Settings and a pin with a real mouse first: simulated clicks have missed a panel that closed
+when clicked. Then change `VERSION`, push, build and publish. `install.sh` and the README download from the latest release, so keep both file names.
 
 ```bash
 bash scripts/build-app.sh

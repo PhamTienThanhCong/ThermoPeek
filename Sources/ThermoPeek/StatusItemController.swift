@@ -10,8 +10,6 @@ final class StatusItemController: NSObject {
     private var shown: MenuBarContent?
     private var appearanceObserver: NSKeyValueObservation?
     private var eventMonitors: [Any] = []
-    /// When the panel last closed, in event time. See `clicked`.
-    private var closedAt: TimeInterval = 0
 
     init(model: AppModel) {
         self.model = model
@@ -25,7 +23,8 @@ final class StatusItemController: NSObject {
         guard let button = item.button else { return }
         button.target = self
         button.action = #selector(clicked)
-        button.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        // Not on mouse down: on macOS 26 a panel opened that way closed at the first real click inside it.
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         appearanceObserver = button.observe(\.effectiveAppearance) { [weak self] _, _ in
             MainActor.assumeIsolated { self?.redraw() }
         }
@@ -52,13 +51,11 @@ final class StatusItemController: NSObject {
 
     @objc private func clicked() {
         let event = NSApp.currentEvent
-        if event?.type == .rightMouseDown || event?.modifierFlags.contains(.control) == true {
+        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
             popover.close()
             showMenu()
         } else if popover.isShown {
             popover.close()
-        } else if let event, event.type == .leftMouseDown, event.timestamp <= closedAt {
-            // This same click already closed the panel, as a click outside of it.
         } else {
             showPanel()
         }
@@ -114,7 +111,7 @@ final class StatusItemController: NSObject {
             guard let self else { return }
             if !popover.isShown {
                 returnFocus()
-            } else if !NSApp.isActive, popover.contentViewController?.view.window?.isKeyWindow != true {
+            } else if !NSApp.isActive, panelWindow?.isKeyWindow != true, isOutside(NSEvent.mouseLocation) {
                 popover.close()
             }
         }
@@ -125,10 +122,21 @@ final class StatusItemController: NSObject {
         if NSApp.isActive { NSApp.hide(nil) }
     }
 
-    /// A click anywhere else or Esc closes the panel.
+    private var panelWindow: NSWindow? { popover.contentViewController?.view.window }
+
+    /// False on the panel, and on our menu bar item, whose own click closes the panel.
+    private func isOutside(_ point: NSPoint) -> Bool {
+        ![panelWindow, item.button?.window].contains { $0?.frame.contains(point) == true }
+    }
+
+    /// A click anywhere else or Esc closes the panel. The monitor should only hear clicks meant for other apps,
+    /// but a click on the panel must never close it, so look at where the click was as well.
     private func watchForDismissal() {
         let outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-            MainActor.assumeIsolated { self?.popover.close() }
+            MainActor.assumeIsolated {
+                guard let self, self.isOutside(NSEvent.mouseLocation) else { return }
+                self.popover.close()
+            }
         }
         let escape = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard event.keyCode == 53 else { return event }
@@ -141,7 +149,6 @@ final class StatusItemController: NSObject {
 
 extension StatusItemController: NSPopoverDelegate {
     func popoverDidClose(_ notification: Notification) {
-        closedAt = ProcessInfo.processInfo.systemUptime
         eventMonitors.forEach(NSEvent.removeMonitor)
         eventMonitors = []
         item.button?.highlight(false)
