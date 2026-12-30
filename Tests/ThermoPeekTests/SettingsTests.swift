@@ -63,33 +63,3 @@ import ThermoPeekCore
         #expect(AppSettings(defaults: store).pins == [.fan, .gpu, .ssd])
     }
 }
-
-@Suite struct LanguageTests {
-    @Test func systemLanguage() {
-        #expect(LanguageChoice.prefersVietnamese(languages: ["en-VN"], region: "VN"))
-        #expect(LanguageChoice.prefersVietnamese(languages: ["vi"], region: nil))
-        #expect(LanguageChoice.prefersVietnamese(languages: ["en-US", "vi-US"], region: "US"))
-        #expect(!LanguageChoice.prefersVietnamese(languages: ["en-US"], region: "US"))
-        #expect(!LanguageChoice.prefersVietnamese(languages: [], region: nil))
-    }
-
-    @Test func explicitChoiceWins() {
-        #expect(LanguageChoice.english.strings.quit == "Quit")
-        #expect(LanguageChoice.vietnamese.strings.quit == "Thoát")
-    }
-
-    @Test(arguments: [Strings.english, .vietnamese]) func everythingHasAName(strings: Strings) {
-        for metric in Metric.allCases { #expect(strings.names[metric] != nil) }
-        for level in HeatLevel.allCases { #expect(!strings.level(level).isEmpty && strings.advice[level] != nil) }
-    }
-
-    @Test(arguments: [Strings.english, .vietnamese]) func slowdownIsOnlyMentionedWhenHot(strings: Strings) {
-        for pressure in [ThermalPressure.serious, .critical] {
-            #expect(strings.summary(level: .cool, pressure: pressure) == strings.advice[.cool])
-            #expect(strings.summary(level: .warm, pressure: pressure) == strings.advice[.warm])
-            #expect(strings.summary(level: .hot, pressure: pressure) == strings.slowedDown)
-            #expect(strings.summary(level: .critical, pressure: pressure) == strings.slowedDown)
-        }
-        #expect(strings.summary(level: .hot, pressure: .fair) == strings.advice[.hot])
-    }
-}

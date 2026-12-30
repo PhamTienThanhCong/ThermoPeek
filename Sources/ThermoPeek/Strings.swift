@@ -1,29 +1,52 @@
 import Foundation
 import ThermoPeekCore
 
+/// In the order of the list in Settings: by the language's own name.
 enum LanguageChoice: String, CaseIterable {
-    case system, english, vietnamese
+    case system
+    case german, english, spanish, french, italian, portuguese, vietnamese
+    case chineseSimplified, japanese, korean
+
+    static let languages = allCases.filter { $0 != .system }
 
     var strings: Strings {
         switch self {
+        case .system: return Self.best(for: Locale.preferredLanguages, region: Locale.current.region?.identifier).strings
+        case .german: return .german
         case .english: return .english
+        case .spanish: return .spanish
+        case .french: return .french
+        case .italian: return .italian
+        case .portuguese: return .portuguese
         case .vietnamese: return .vietnamese
-        case .system:
-            let vietnamese = Self.prefersVietnamese(
-                languages: Locale.preferredLanguages, region: Locale.current.region?.identifier)
-            return vietnamese ? .vietnamese : .english
+        case .chineseSimplified: return .chineseSimplified
+        case .japanese: return .japanese
+        case .korean: return .korean
         }
     }
 
-    /// Many Macs in Vietnam run in English, so the region counts as well as the languages.
-    static func prefersVietnamese(languages: [String], region: String?) -> Bool {
-        region == "VN" || languages.contains { Locale.Language(identifier: $0).languageCode == .vietnamese }
+    /// The first of the user's languages that the app speaks. The script has to match as well:
+    /// someone who reads traditional Chinese should not get simplified.
+    static func best(for preferred: [String], region: String?) -> LanguageChoice {
+        let spoken = preferred.compactMap { identifier in
+            let wanted = Locale.Language(identifier: identifier)
+            return languages.first {
+                let language = $0.strings.locale.language
+                return language.languageCode == wanted.languageCode && language.script == wanted.script
+            }
+        }
+        let first = spoken.first ?? .english
+        // Many Macs in Vietnam run in English, so there the region and the other languages count as well.
+        return first == .english && (region == "VN" || spoken.contains(.vietnamese)) ? .vietnamese : first
     }
 }
 
-/// All visible text. A plain struct, so the compiler refuses a language with a missing sentence and
-/// the language can change while the app runs.
+/// All visible text, with one file per language in `Languages`. A plain struct, so the compiler refuses
+/// a language with a missing sentence and the language can change while the app runs.
 struct Strings {
+    /// In the language itself, for the list in Settings.
+    let languageName: String
+
     struct Name {
         /// Everyday word.
         let title: String
@@ -31,6 +54,8 @@ struct Strings {
         var detail: String?
         /// Fits in the menu bar.
         let short: String
+        /// Where the usual words do not agree with the name: "Batterie, très chaude" in French.
+        var levels: [HeatLevel: String]?
     }
 
     // Panel
@@ -75,11 +100,14 @@ struct Strings {
     let alertTitleFormat: String
     let alertBody: String
 
-    /// For numbers: 1,850 in English, 1.850 in Vietnamese.
+    /// Between a name and what is said about it. French puts a space before it, Chinese has a wide one.
+    var colon = ": "
+    /// For numbers (1,850 in English, 1.850 in Vietnamese), and to recognise the Mac's own language.
     let locale: Locale
 
     func name(_ metric: Metric) -> Name { names[metric] ?? Name(title: metric.rawValue, short: metric.rawValue) }
-    func level(_ level: HeatLevel) -> String { levels[level] ?? "" }
+    func level(_ level: HeatLevel, of metric: Metric) -> String { names[metric]?.levels?[level] ?? levels[level] ?? "" }
+    func pair(_ name: String, _ remark: String) -> String { name + colon + remark }
     func alertTitle(_ temperature: String) -> String { String(format: alertTitleFormat, temperature) }
 
     /// The one sentence under the big number.
@@ -87,108 +115,4 @@ struct Strings {
         // Macs also slow down for other reasons, and "slowing down" beside "Cool" would only puzzle people.
         pressure >= .serious && level >= .hot ? slowedDown : advice[level] ?? ""
     }
-}
-
-extension Strings {
-    static let english = Strings(
-        cpuTemperature: "CPU temperature",
-        levels: [.cool: "Cool", .warm: "Warm", .hot: "Hot", .critical: "Very hot"],
-        advice: [
-            .cool: "Everything is fine.",
-            .warm: "Normal for a Mac at work.",
-            .hot: "Your Mac is working hard, but still safe.",
-            .critical: "Working flat out, but still safe.\nClose some apps to cool it down.",
-        ],
-        slowedDown: "Your Mac is slowing down to cool off.\nTry closing heavy apps.",
-        reading: "Reading the sensors…",
-        noTemperature: "ThermoPeek cannot read this Mac’s CPU temperature yet.",
-        lastTenMinutes: "Last 10 minutes",
-        hottestCore: "Hottest core",
-        noReading: "no reading right now",
-        names: [
-            .cpu: Name(title: "CPU temperature", short: "CPU"),
-            .gpu: Name(title: "Graphics", detail: "GPU", short: "GPU"),
-            .ssd: Name(title: "Storage", detail: "SSD", short: "SSD"),
-            .battery: Name(title: "Battery", short: "BAT"),
-            .fan: Name(title: "Fan", short: "FAN"),
-            .cpuLoad: Name(title: "CPU load", short: "CPU"),
-            .memory: Name(title: "Memory used", detail: "RAM", short: "RAM"),
-        ],
-        fanStopped: "Off",
-        rpm: "rpm",
-        pin: "Show in menu bar",
-        unpin: "Remove from menu bar",
-        pinLimit: "Up to 3 readings",
-        pinHint: "Pin a value to see it in the menu bar.",
-        openPanel: "Click for details",
-        settings: "Settings",
-        quit: "Quit",
-        back: "Back",
-        unit: "Temperature unit",
-        launchAtLogin: "Open at login",
-        launchNeedsApproval: "Waiting for your approval in System Settings, under Login Items.",
-        launchFailed: "macOS did not accept the change. Please try again.",
-        needsBundle: "Only works in the installed app.",
-        alert: "Notify me when the CPU is very hot",
-        alertDenied: "macOS is blocking notifications from ThermoPeek.",
-        alertUnanswered: "ThermoPeek does not have permission to notify you yet.",
-        allow: "Allow notifications",
-        openSystemSettings: "Open System Settings",
-        language: "Language",
-        systemLanguage: "System",
-        alertTitleFormat: "CPU is very hot: %@",
-        alertBody: "Closing heavy apps will help it cool down.",
-        locale: Locale(identifier: "en_US")
-    )
-
-    static let vietnamese = Strings(
-        cpuTemperature: "Nhiệt độ CPU",
-        levels: [.cool: "Mát", .warm: "Ấm", .hot: "Nóng", .critical: "Rất nóng"],
-        advice: [
-            .cool: "Mọi thứ đều ổn.",
-            .warm: "Bình thường khi máy đang làm việc.",
-            .hot: "Máy đang làm việc nặng, vẫn an toàn.",
-            .critical: "Máy đang chạy hết sức, vẫn an toàn.\nTắt bớt ứng dụng nếu muốn mát hơn.",
-        ],
-        slowedDown: "Máy đang chạy chậm lại để hạ nhiệt.\nNên tắt bớt ứng dụng nặng.",
-        reading: "Đang đọc cảm biến…",
-        noTemperature: "ThermoPeek chưa đọc được nhiệt độ CPU của máy này.",
-        lastTenMinutes: "10 phút qua",
-        hottestCore: "Nhân nóng nhất",
-        noReading: "chưa có số liệu",
-        names: [
-            .cpu: Name(title: "Nhiệt độ CPU", short: "CPU"),
-            .gpu: Name(title: "Đồ họa", detail: "GPU", short: "GPU"),
-            .ssd: Name(title: "Ổ cứng", detail: "SSD", short: "SSD"),
-            .battery: Name(title: "Pin", short: "PIN"),
-            .fan: Name(title: "Quạt", short: "QUẠT"),
-            .cpuLoad: Name(title: "Mức tải CPU", short: "CPU"),
-            .memory: Name(title: "Bộ nhớ đã dùng", detail: "RAM", short: "RAM"),
-        ],
-        fanStopped: "Đang tắt",
-        rpm: "vòng/phút",
-        pin: "Hiện trên thanh menu",
-        unpin: "Bỏ khỏi thanh menu",
-        pinLimit: "Tối đa 3 chỉ số",
-        pinHint: "Bấm ghim để hiện chỉ số trên thanh menu.",
-        openPanel: "Bấm để xem chi tiết",
-        settings: "Cài đặt",
-        quit: "Thoát",
-        back: "Quay lại",
-        unit: "Đơn vị nhiệt độ",
-        launchAtLogin: "Tự mở khi bật máy",
-        launchNeedsApproval: "Cần bạn cho phép trong phần Mục đăng nhập của Cài đặt hệ thống.",
-        launchFailed: "macOS chưa chấp nhận thay đổi này. Bạn thử lại nhé.",
-        needsBundle: "Chỉ dùng được khi đã cài ứng dụng.",
-        alert: "Báo khi CPU rất nóng",
-        alertDenied: "macOS đang chặn thông báo của ThermoPeek.",
-        alertUnanswered: "ThermoPeek chưa được phép gửi thông báo.",
-        allow: "Cho phép thông báo",
-        openSystemSettings: "Mở Cài đặt hệ thống",
-        language: "Ngôn ngữ",
-        systemLanguage: "Theo hệ thống",
-        alertTitleFormat: "CPU đang rất nóng: %@",
-        alertBody: "Tắt bớt ứng dụng nặng sẽ giúp máy nguội nhanh hơn.",
-        locale: Locale(identifier: "vi_VN")
-    )
 }

@@ -30,8 +30,8 @@ struct SettingsView: View {
                 SettingRow(strings.language) {
                     Picker(strings.language, selection: $settings.language) {
                         Text(strings.systemLanguage).tag(LanguageChoice.system)
-                        Text(verbatim: "English").tag(LanguageChoice.english)
-                        Text(verbatim: "Tiếng Việt").tag(LanguageChoice.vietnamese)
+                        Divider()
+                        ForEach(LanguageChoice.languages, id: \.self) { Text(verbatim: $0.strings.languageName).tag($0) }
                     }
                 }
                 launchAtLogin

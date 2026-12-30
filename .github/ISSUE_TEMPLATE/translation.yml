@@ -1,0 +1,11 @@
+name: Better wording / Góp ý câu chữ
+description: Something reads oddly in your language / Câu chữ trong app nghe chưa tự nhiên
+labels: [documentation]
+body:
+  - type: textarea
+    id: wording
+    attributes:
+      label: What does it say, and what should it say? / App đang ghi gì, và nên ghi thế nào?
+      placeholder: "Français: « Tiède » → « … »"
+    validations:
+      required: true

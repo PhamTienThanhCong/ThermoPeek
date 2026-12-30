@@ -125,8 +125,8 @@ private struct HeaderView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     bigNumber(Display.temperature(cpu, unit: unit, withUnit: true))
-                        .help(snapshot.cpuHottest.map { "\(strings.hottestCore): \(Display.temperature($0, unit: unit))" } ?? "")
-                    Label(strings.level(level), systemImage: level.symbol)
+                        .help(snapshot.cpuHottest.map { strings.pair(strings.hottestCore, Display.temperature($0, unit: unit)) } ?? "")
+                    Label(strings.level(level, of: .cpu), systemImage: level.symbol)
                         .labelStyle(TightLabelStyle())
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(level.color)

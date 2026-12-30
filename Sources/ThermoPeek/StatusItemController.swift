@@ -10,6 +10,7 @@ final class StatusItemController: NSObject {
     private var shown: MenuBarContent?
     private var appearanceObserver: NSKeyValueObservation?
     private var eventMonitors: [Any] = []
+    private let menus = MenuTracker()
 
     init(model: AppModel) {
         self.model = model
@@ -111,7 +112,7 @@ final class StatusItemController: NSObject {
             guard let self else { return }
             if !popover.isShown {
                 returnFocus()
-            } else if !NSApp.isActive, panelWindow?.isKeyWindow != true, isOutside(NSEvent.mouseLocation) {
+            } else if !NSApp.isActive, panelWindow?.isKeyWindow != true, !menus.isOpen, isOutside(NSEvent.mouseLocation) {
                 popover.close()
             }
         }
@@ -132,9 +133,10 @@ final class StatusItemController: NSObject {
     /// A click anywhere else or Esc closes the panel. The monitor should only hear clicks meant for other apps,
     /// but a click on the panel must never close it, so look at where the click was as well.
     private func watchForDismissal() {
-        let outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+        let outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+            let time = event.timestamp
             MainActor.assumeIsolated {
-                guard let self, self.isOutside(NSEvent.mouseLocation) else { return }
+                guard let self, !self.menus.wasOpen(at: time), self.isOutside(NSEvent.mouseLocation) else { return }
                 self.popover.close()
             }
         }

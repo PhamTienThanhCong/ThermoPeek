@@ -14,7 +14,8 @@ enum SnapshotCommand {
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             for dark in [false, true] {
-                for language in [LanguageChoice.english, .vietnamese] {
+                // A dark panel looks the same in every language.
+                for language in kind == .readme || dark ? [.english, .vietnamese] : LanguageChoice.languages {
                     let page = Page(directory: directory, dark: dark, language: language)
                     try kind == .readme ? readme(page) : everyState(page)
                 }
@@ -39,7 +40,7 @@ enum SnapshotCommand {
     }
 
     private static func everyState(_ page: Page) throws {
-        let suffix = "\(page.dark ? "dark" : "light")-\(page.language == .english ? "en" : "vi")"
+        let suffix = "\(page.dark ? "dark" : "light")-\(page.language.strings.locale.language.languageCode?.identifier ?? "")"
         let background = Color(nsColor: .windowBackgroundColor)
 
         for sample in Sample.allCases {
@@ -148,6 +149,8 @@ private enum Sample: String, CaseIterable {
     case normalFans = "normal-fans"
     case hotFanless = "hot-fanless"
     case hotFans = "hot-fans"
+    /// The longest words and numbers.
+    case veryHotFahrenheit = "very-hot-fahrenheit"
     /// An unknown Mac: no CPU temperature, and little else.
     case unsupported
     case threePinned = "three-pinned"
@@ -161,6 +164,7 @@ private enum Sample: String, CaseIterable {
         let settings = AppSettings(defaults: nil)
         settings.language = language
         settings.hasUsedPin = self != .normalFanless
+        if self == .veryHotFahrenheit { settings.unit = .fahrenheit }
         if self == .threePinned { settings.pins = [.cpu, .gpu, .battery] }
         if self == .gpuIdle { settings.pins = [.cpu, .gpu] }
         let model = AppModel(settings: settings, notifier: notifier, loginItem: loginItem)
@@ -177,7 +181,7 @@ private enum Sample: String, CaseIterable {
         return model
     }
 
-    private var isHot: Bool { self == .hotFanless || self == .hotFans }
+    private var isHot: Bool { [.hotFanless, .hotFans, .veryHotFahrenheit].contains(self) }
 
     /// A Mac that got busy and calmed down again, or one that has been climbing for five minutes.
     private func temperature(secondsAgo t: Double, now: Double) -> Double {
@@ -197,6 +201,8 @@ private enum Sample: String, CaseIterable {
             return Snapshot(date: date, cpu: 97, cpuHottest: 104, gpu: 88, ssd: 58, battery: 39, cpuLoad: 0.96, memory: 0.81, pressure: .serious)
         case .hotFans:
             return Snapshot(date: date, cpu: 86, cpuHottest: 93, gpu: 82, ssd: 67, battery: 41, cpuLoad: 0.88, memory: 0.77, fans: [4850, 5120])
+        case .veryHotFahrenheit:
+            return Snapshot(date: date, cpu: 97, cpuHottest: 104, gpu: 96, ssd: 76, battery: 46, cpuLoad: 1, memory: 1, fans: [5850, 6120])
         case .unsupported:
             return Snapshot(date: date, battery: 30, cpuLoad: 0.08, memory: 0.51)
         }

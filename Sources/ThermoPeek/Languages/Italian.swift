@@ -1,0 +1,56 @@
+import Foundation
+
+extension Strings {
+    // Every name with a temperature is feminine, and so are the levels.
+    static let italian = Strings(
+        languageName: "Italiano",
+        cpuTemperature: "Temperatura CPU",
+        levels: [.cool: "Fresca", .warm: "Tiepida", .hot: "Calda", .critical: "Molto calda"],
+        advice: [
+            .cool: "Tutto a posto.",
+            .warm: "Normale per un Mac al lavoro.",
+            .hot: "Il Mac lavora sodo, ma senza rischi.",
+            .critical: "Il Mac va al massimo, ma senza rischi.\nChiudi qualche app per raffreddarlo.",
+        ],
+        slowedDown: "Il Mac sta rallentando per raffreddarsi.\nProva a chiudere le app più pesanti.",
+        reading: "Lettura dei sensori…",
+        noTemperature: "ThermoPeek non riesce ancora a leggere la temperatura della CPU di questo Mac.",
+        lastTenMinutes: "Ultimi 10 minuti",
+        hottestCore: "Core più caldo",
+        noReading: "nessun dato al momento",
+        names: [
+            .cpu: Name(title: "Temperatura CPU", short: "CPU"),
+            .gpu: Name(title: "Grafica", detail: "GPU", short: "GPU"),
+            .ssd: Name(title: "Unità SSD", short: "SSD"),
+            .battery: Name(title: "Batteria", short: "BAT"),
+            .fan: Name(title: "Ventola", short: "VENT"),
+            .cpuLoad: Name(title: "Uso CPU", short: "CPU"),
+            .memory: Name(title: "Memoria in uso", detail: "RAM", short: "RAM"),
+        ],
+        fanStopped: "Ferma",
+        rpm: "giri/min",
+        pin: "Mostra nella barra dei menu",
+        unpin: "Rimuovi dalla barra dei menu",
+        pinLimit: "Massimo 3 valori",
+        pinHint: "Fissa un valore per vederlo nella barra dei menu.",
+        openPanel: "Fai clic per i dettagli",
+        settings: "Impostazioni",
+        quit: "Esci",
+        back: "Indietro",
+        unit: "Unità di temperatura",
+        launchAtLogin: "Apri al login",
+        launchNeedsApproval: "In attesa della tua approvazione in Impostazioni di Sistema, sotto “Elementi login”.",
+        launchFailed: "macOS non ha accettato la modifica. Riprova.",
+        needsBundle: "Funziona solo nell’app installata.",
+        alert: "Avvisami se la CPU è molto calda",
+        alertDenied: "macOS sta bloccando le notifiche di ThermoPeek.",
+        alertUnanswered: "ThermoPeek non ha ancora il permesso di inviarti notifiche.",
+        allow: "Consenti notifiche",
+        openSystemSettings: "Apri Impostazioni di Sistema",
+        language: "Lingua",
+        systemLanguage: "Sistema",
+        alertTitleFormat: "La CPU è molto calda: %@",
+        alertBody: "Chiudere le app più pesanti aiuterà il Mac a raffreddarsi.",
+        locale: Locale(identifier: "it_IT")
+    )
+}

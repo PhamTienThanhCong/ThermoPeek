@@ -7,8 +7,12 @@ public enum Formatting {
         "\(whole(unit.convert(celsius)))°"
     }
 
-    /// `fraction` is 0...1: 0.18 gives "18%".
-    public static func percent(_ fraction: Double) -> String { "\(whole(fraction * 100))%" }
+    /// `fraction` is 0...1: 0.18 gives "18%", or "18 %" in a language that puts a space there.
+    public static func percent(_ fraction: Double, locale: Locale? = nil) -> String {
+        let percent = whole(fraction * 100)
+        guard let locale else { return "\(percent)%" }
+        return (Double(percent) / 100).formatted(.percent.precision(.fractionLength(0)).locale(locale))
+    }
 
     /// The locale sets the thousands separator: "2,150 rpm" in English, "2.150 rpm" in Vietnamese.
     public static func rpm(_ rpm: Double, locale: Locale = .current) -> String {

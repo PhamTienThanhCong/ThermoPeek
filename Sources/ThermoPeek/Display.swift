@@ -8,9 +8,12 @@ enum Display {
     }
 
     static func panel(_ metric: Metric, _ value: Double, unit: TemperatureUnit, strings: Strings) -> String {
-        guard metric.kind == .rpm else { return Formatting.value(value, for: metric, unit: unit) }
-        guard value >= 1 else { return strings.fanStopped }
-        return Formatting.rpm(value, locale: strings.locale).replacingOccurrences(of: "rpm", with: strings.rpm)
+        switch metric.kind {
+        case .temperature: return temperature(value, unit: unit)
+        case .percent: return Formatting.percent(value, locale: strings.locale)
+        case .rpm where value < 1: return strings.fanStopped
+        case .rpm: return Formatting.rpm(value, locale: strings.locale).replacingOccurrences(of: "rpm", with: strings.rpm)
+        }
     }
 
     /// Shorter than in the panel; the label next to it says what it is.

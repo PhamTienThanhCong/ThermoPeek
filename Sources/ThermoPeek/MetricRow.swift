@@ -22,10 +22,10 @@ struct MetricRow: View {
                     Image(systemName: metric.symbol).foregroundStyle(.secondary)
                 }
                 .labelStyle(RowLabelStyle())
-                Spacer(minLength: 4)
+                Spacer(minLength: 0)
                 // Only trouble gets a word and a colour; a calm row stays quiet.
                 if let level {
-                    Text(strings.level(level)).font(.subheadline.weight(.semibold)).foregroundStyle(level.color)
+                    Text(strings.level(level, of: metric)).font(.subheadline.weight(.semibold)).foregroundStyle(level.color)
                 }
                 if let value {
                     Text(Display.panel(metric, value, unit: model.settings.unit, strings: strings))
@@ -67,7 +67,7 @@ struct PinButton: View {
         .buttonStyle(.plain)
         .disabled(!available)
         .help(help)
-        .accessibilityLabel("\(help): \(model.strings.name(metric).title)")
+        .accessibilityLabel(model.strings.pair(help, model.strings.name(metric).title))
     }
 }
 

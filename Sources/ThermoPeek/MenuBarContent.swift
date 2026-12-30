@@ -49,9 +49,9 @@ struct MenuBarContent: Equatable {
         let spoken = pins.isEmpty ? [.cpu].filter(model.reported.contains) : pins
         let lines = spoken.map { metric in
             let title = strings.name(metric).title
-            guard let value = model.value(metric) else { return "\(title): \(strings.noReading)" }
+            guard let value = model.value(metric) else { return strings.pair(title, strings.noReading) }
             let text = "\(title) \(Display.panel(metric, value, unit: unit, strings: strings))"
-            return HeatLevel(metric, value).map { "\(text), \(strings.level($0))" } ?? text
+            return HeatLevel(metric, value).map { "\(text), \(strings.level($0, of: metric))" } ?? text
         }
         description = (["ThermoPeek"] + lines + [strings.openPanel]).joined(separator: "\n")
     }

@@ -27,8 +27,15 @@ Pull requests must pass the tests and build without compiler warnings. The versi
 | `Resources` | `Info.plist` and the icon |
 | `scripts` | Build, test and icon scripts |
 
-Visible text exists in English and Vietnamese. If you only speak one of them, say so in the pull request and someone
-will help with the other.
+## Languages
+
+Every language is one file in `Sources/ThermoPeek/Languages`. No native speaker has checked most of them yet, so a pull
+request or an issue that says "nobody would say it like that" is very welcome.
+
+To add a language, copy `English.swift`, translate it, then add it to `LanguageChoice` in `Strings.swift` and to
+`CFBundleLocalizations` in `Resources/Info.plist`. The tests tell you what is missing or too long for the panel, and
+`swift run ThermoPeek --snapshot pictures` draws every screen in every language. New text needs all the languages: a
+rough translation is fine if you say so in the pull request.
 
 No network access, no dependencies and no admin rights: please keep it that way.
 
@@ -47,8 +54,9 @@ Not comfortable with code? Open an issue with the two outputs. That is the hard 
 
 ## Releasing
 
-Install the build and click Settings and a pin with a real mouse first: simulated clicks have missed a panel that closed
-when clicked. Then change `VERSION`, push, build and publish. `install.sh` and the README download from the latest release, so keep both file names.
+Install the build and click Settings, the list of languages and a pin with a real mouse first: simulated clicks have
+missed a panel that closed when clicked. Then change `VERSION`, push, build and publish. `install.sh` and the README
+download from the latest release, so keep both file names.
 
 ```bash
 bash scripts/build-app.sh

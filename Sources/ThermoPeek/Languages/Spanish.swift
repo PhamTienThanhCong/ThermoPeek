@@ -1,0 +1,57 @@
+import Foundation
+
+extension Strings {
+    // Words that work on both sides of the Atlantic: Spain says "la CPU" and "Ajustes del Sistema",
+    // Latin America "el CPU" and "Configuración del Sistema".
+    static let spanish = Strings(
+        languageName: "Español",
+        cpuTemperature: "Temperatura del procesador",
+        levels: [.cool: "Fresco", .warm: "Templado", .hot: "Caliente", .critical: "Muy caliente"],
+        advice: [
+            .cool: "Todo está bien.",
+            .warm: "Es normal cuando tu Mac trabaja.",
+            .hot: "Tu Mac trabaja mucho, pero no pasa nada.",
+            .critical: "Trabaja al máximo, pero sin riesgo.\nCierra algunas apps para que se enfríe.",
+        ],
+        slowedDown: "Tu Mac baja el ritmo para enfriarse.\nConviene cerrar las apps más pesadas.",
+        reading: "Leyendo los sensores…",
+        noTemperature: "ThermoPeek todavía no puede leer la temperatura del procesador de tu Mac.",
+        lastTenMinutes: "Últimos 10 minutos",
+        hottestCore: "Núcleo más caliente",
+        noReading: "sin datos por ahora",
+        names: [
+            .cpu: Name(title: "Temperatura del procesador", short: "CPU"),
+            .gpu: Name(title: "Gráficos", detail: "GPU", short: "GPU"),
+            .ssd: Name(title: "Disco", detail: "SSD", short: "SSD"),
+            .battery: Name(title: "Batería", short: "BAT", levels: [.cool: "Fresca", .warm: "Templada"]),
+            .fan: Name(title: "Ventilador", short: "VENT"),
+            .cpuLoad: Name(title: "Uso del procesador", detail: "CPU", short: "CPU"),
+            .memory: Name(title: "Memoria usada", detail: "RAM", short: "RAM"),
+        ],
+        fanStopped: "Apagado",
+        rpm: "rpm",
+        pin: "Mostrar en la barra de menús",
+        unpin: "Quitar de la barra de menús",
+        pinLimit: "Máximo 3 valores",
+        pinHint: "Fija un valor para verlo en la barra de menús.",
+        openPanel: "Haz clic para ver los detalles",
+        settings: "Ajustes",
+        quit: "Salir",
+        back: "Atrás",
+        unit: "Unidad de temperatura",
+        launchAtLogin: "Abrir al iniciar sesión",
+        launchNeedsApproval: "Falta tu permiso en los ajustes de inicio de macOS.",
+        launchFailed: "macOS no aceptó el cambio. Inténtalo de nuevo.",
+        needsBundle: "Solo funciona en la app instalada.",
+        alert: "Avisarme si el procesador está muy caliente",
+        alertDenied: "macOS está bloqueando las notificaciones de ThermoPeek.",
+        alertUnanswered: "ThermoPeek aún no tiene permiso para enviarte notificaciones.",
+        allow: "Permitir notificaciones",
+        openSystemSettings: "Abrir los ajustes de macOS",
+        language: "Idioma",
+        systemLanguage: "Sistema",
+        alertTitleFormat: "El procesador está muy caliente: %@",
+        alertBody: "Cerrar las apps más pesadas ayudará a que se enfríe.",
+        locale: Locale(identifier: "es_ES")
+    )
+}

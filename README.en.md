@@ -18,7 +18,9 @@ Your Mac's CPU temperature in the menu bar, readable at a glance. Free and open 
 - CPU temperature always in the menu bar, in colour when it gets hot.
 - Click it for a plain word (Cool, Warm, Hot or Very hot), a chart of the last 10 minutes, and GPU, SSD, battery, fan, CPU load and memory. Anything your Mac does not report stays hidden.
 - A notification when the CPU gets very hot, from 95°C (off by default, turn it on in Settings).
-- Celsius or Fahrenheit, English or Vietnamese, light and dark.
+- Celsius or Fahrenheit, light and dark.
+- 10 languages, chosen to match your Mac: English, Vietnamese, German, Spanish, French, Italian, Portuguese (Brazil),
+  Simplified Chinese, Japanese and Korean.
 
 ## Install
 
@@ -74,6 +76,8 @@ Run this in Terminal and paste everything it prints into [a new issue](https://g
 ```bash
 PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/Contents/MacOS ThermoPeek --sensors
 ```
+
+**Does something read oddly in your language?** Most translations have not been checked by a native speaker yet. Open an issue with a better wording.
 
 ## Build from source
 

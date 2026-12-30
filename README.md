@@ -18,7 +18,8 @@ Xem nhiệt độ CPU của máy Mac ngay trên thanh menu, liếc một cái l�
 - Nhiệt độ CPU luôn nằm trên thanh menu và đổi màu khi máy nóng.
 - Bấm vào để xem máy đang Mát, Ấm, Nóng hay Rất nóng, biểu đồ 10 phút qua, cùng GPU, SSD, pin, quạt, mức tải CPU và bộ nhớ. Máy không có cảm biến nào thì mục đó tự ẩn.
 - Báo cho bạn khi CPU rất nóng, từ 95° (tắt sẵn, bật trong Cài đặt).
-- Độ C hoặc độ F, tiếng Việt hoặc tiếng Anh, giao diện sáng và tối theo máy.
+- Độ C hoặc độ F, giao diện sáng và tối theo máy.
+- 10 ngôn ngữ, tự chọn theo máy: Việt, Anh, Đức, Tây Ban Nha, Pháp, Ý, Bồ Đào Nha (Brazil), Trung giản thể, Nhật, Hàn.
 
 ## Cách cài
 
@@ -74,6 +75,8 @@ Chạy lệnh dưới đây trong Terminal rồi dán toàn bộ kết quả và
 ```bash
 PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/Contents/MacOS ThermoPeek --sensors
 ```
+
+**Câu chữ nghe chưa tự nhiên?** Phần lớn bản dịch chưa được người bản xứ kiểm tra. Bạn cứ mở một issue và ghi cách nói đúng hơn.
 
 ## Dành cho lập trình viên
 
