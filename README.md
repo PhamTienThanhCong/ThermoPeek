@@ -2,93 +2,94 @@
 
 # ThermoPeek
 
-**Tiếng Việt** · [English](README.en.md)
+**English** · [Tiếng Việt](README.vi.md)
 
-Xem nhiệt độ CPU của máy Mac ngay trên thanh menu, liếc một cái là biết. Miễn phí, mã nguồn mở.
+Your Mac's CPU temperature in the menu bar, readable at a glance. Free and open source.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
-  <img src="docs/images/panel-light.png" width="320" alt="Bảng ThermoPeek: nhiệt độ CPU, biểu đồ 10 phút qua và các chỉ số khác">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark-en.png">
+  <img src="docs/images/panel-light-en.png" width="320" alt="The ThermoPeek panel: CPU temperature, a chart of the last 10 minutes and other readings">
 </picture>
 
-<img src="docs/images/menubar.png" alt="Nhiệt độ CPU trên thanh menu">
+<img src="docs/images/menubar-en.png" alt="CPU temperature in the menu bar">
 
-## Tính năng
+## Features
 
-- Nhiệt độ CPU luôn nằm trên thanh menu và đổi màu khi máy nóng.
-- Bấm vào để xem máy đang Mát, Ấm, Nóng hay Rất nóng, biểu đồ 10 phút qua, cùng GPU, SSD, pin, quạt, mức tải CPU và bộ nhớ. Máy không có cảm biến nào thì mục đó tự ẩn.
-- Báo cho bạn khi CPU rất nóng, từ 95° (tắt sẵn, bật trong Cài đặt).
-- Độ C hoặc độ F, giao diện sáng và tối theo máy.
-- 10 ngôn ngữ, tự chọn theo máy: Việt, Anh, Đức, Tây Ban Nha, Pháp, Ý, Bồ Đào Nha (Brazil), Trung giản thể, Nhật, Hàn.
+- CPU temperature always in the menu bar, in colour when it gets hot.
+- Click it for a plain word (Cool, Warm, Hot or Very hot), a chart of the last 10 minutes, and GPU, SSD, battery, fan, CPU load and memory. Anything your Mac does not report stays hidden.
+- A notification when the CPU gets very hot, from 95°C (off by default, turn it on in Settings).
+- Celsius or Fahrenheit, light and dark.
+- 10 languages, chosen to match your Mac: English, Vietnamese, German, Spanish, French, Italian, Portuguese (Brazil),
+  Simplified Chinese, Japanese and Korean.
 
-## Cách cài
+## Install
 
-Cần macOS 14 trở lên, chip Apple hoặc Intel. Chọn một trong hai cách.
+You need macOS 14 or later, on Apple silicon or Intel. Pick one of the two ways.
 
-### Cách 1: một dòng lệnh, nhanh nhất
+### 1. One line, the quickest
 
-Mở ứng dụng **Terminal**, dán dòng này rồi nhấn Return:
+Open **Terminal**, paste this and press Return:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PhamTienThanhCong/ThermoPeek/main/install.sh | bash
 ```
 
-Vài giây sau ThermoPeek tự mở. Muốn cập nhật, chạy lại đúng dòng này.
+ThermoPeek opens a few seconds later. To update, run the same line again.
 
-### Cách 2: tải về rồi kéo thả
+### 2. Download and drag
 
-1. **[Tải ThermoPeek.dmg](https://github.com/PhamTienThanhCong/ThermoPeek/releases/latest/download/ThermoPeek.dmg)**, mở ra rồi kéo ThermoPeek vào Applications.
-2. Mở ThermoPeek. macOS sẽ cảnh báo vì ứng dụng chưa được Apple công chứng: bấm **Xong**, đừng bấm **Chuyển vào Thùng rác**.
-3. Vào **Cài đặt hệ thống > Quyền riêng tư & Bảo mật**, kéo xuống phần **Bảo mật**, bấm **Vẫn mở** rồi xác nhận. Chỉ phải làm một lần cho mỗi bản tải về.
+1. **[Download ThermoPeek.dmg](https://github.com/PhamTienThanhCong/ThermoPeek/releases/latest/download/ThermoPeek.dmg)**, open it and drag ThermoPeek to Applications.
+2. Open ThermoPeek. macOS warns you because the app is not notarised by Apple: click **Done**, not **Move to Trash**.
+3. Go to **System Settings > Privacy & Security**, scroll down to **Security**, click **Open Anyway** and confirm. You do this once for each copy you download.
 
-## Ghim lên thanh menu
+## Pin to the menu bar
 
-Nhiệt độ CPU được ghim sẵn. Muốn ghim thêm, bấm vào số nhiệt độ (🌡 52°) trên thanh menu rồi bấm nút ghim cạnh chỉ số bạn chọn. Ghim được tối đa 3 chỉ số, bấm lần nữa để bỏ ghim.
+CPU temperature is pinned from the start. To pin more, click the temperature (🌡 52°) in the menu bar, then click the pin next to a reading. You can pin up to 3; click again to unpin.
 
-Giữ phím ⌘ và kéo để đổi vị trí trên thanh menu. Muốn ThermoPeek luôn có mặt, bật **Tự mở khi bật máy** trong Cài đặt.
+Hold ⌘ and drag to move ThermoPeek along the menu bar. To have it there every time you start your Mac, turn on **Open at login** in Settings.
 
-## Câu hỏi thường gặp
+## FAQ
 
-**Tôi không thấy ThermoPeek trên thanh menu.**
-Mở lại ThermoPeek từ thư mục Ứng dụng, bảng chỉ số sẽ hiện ra. Thanh menu có thể đã hết chỗ hoặc bị tai thỏ che, hãy tắt bớt biểu tượng khác. Trên macOS 26, kiểm tra thêm **Cài đặt hệ thống > Thanh menu** xem ThermoPeek có được phép hiện không.
+**I can't see ThermoPeek in the menu bar.**
+Open ThermoPeek again from Applications and its panel appears. The menu bar may be full, or the notch may be covering it, so close a few other menu bar apps. On macOS 26, also check in **System Settings > Menu Bar** that ThermoPeek is allowed to appear.
 
-**Bao nhiêu độ là nóng?**
-Với CPU: dưới 60° là Mát, 60 đến 80° là Ấm, từ 80° là Nóng, từ 95° là Rất nóng. Pin và SSD có mức thấp hơn: pin từ 40° và SSD từ 65° đã là Nóng. Chip nóng lên khi làm việc nặng là bình thường, và macOS tự giảm tốc độ để bảo vệ máy.
+**What counts as hot?**
+For the CPU: below 60°C is Cool, 60 to 80°C is Warm, from 80°C is Hot, from 95°C is Very hot. The battery and SSD have lower limits: Hot starts at 40°C for the battery and 65°C for the SSD. A chip getting hot under heavy work is normal, and macOS slows it down to protect it.
 
-**Sao số khác với ứng dụng khác?**
-ThermoPeek hiện nhiệt độ trung bình của các nhân CPU. Ứng dụng khác có thể hiện nhân nóng nhất hoặc dùng cảm biến khác.
+**Why does another app show a different number?**
+ThermoPeek shows the average of the CPU cores. Other apps may show the hottest core or use other sensors.
 
-**Máy của tôi có dùng được không?**
-Hiện mới thử thật trên MacBook Air M4. Các chip khác được hỗ trợ ở mức cố gắng tối đa, có thể thiếu hoặc sai số liệu.
+**Will it work on my Mac?**
+It has only been tested on a MacBook Air M4. Other chips are best effort: readings may be missing or wrong.
 
-**Gỡ ThermoPeek thế nào?**
-Bấm vào số nhiệt độ (🌡 52°) trên thanh menu, chọn **Thoát**, rồi kéo ứng dụng vào Thùng rác.
+**How do I remove it?**
+Click the temperature (🌡 52°) in the menu bar, choose **Quit**, then drag the app to the Trash.
 
-## Quyền riêng tư
+## Privacy
 
-ThermoPeek không kết nối mạng, không thu thập dữ liệu, không cần quyền quản trị và không chạy gì thêm ở chế độ nền.
+ThermoPeek makes no network connections, collects no data, needs no admin rights and installs no background helper.
 
-## Báo lỗi hoặc chip chưa hỗ trợ
+## Report a bug or an unsupported chip
 
-Chạy lệnh dưới đây trong Terminal rồi dán toàn bộ kết quả vào [một issue mới](https://github.com/PhamTienThanhCong/ThermoPeek/issues/new/choose), kèm tên máy và phiên bản macOS. Kết quả không chứa số sê-ri hay tên của bạn.
+Run this in Terminal and paste everything it prints into [a new issue](https://github.com/PhamTienThanhCong/ThermoPeek/issues/new/choose), with your Mac model and macOS version. It contains no serial number or personal names.
 
 ```bash
 PATH=/Applications/ThermoPeek.app/Contents/MacOS:~/Applications/ThermoPeek.app/Contents/MacOS ThermoPeek --sensors
 ```
 
-**Câu chữ nghe chưa tự nhiên?** Phần lớn bản dịch chưa được người bản xứ kiểm tra. Bạn cứ mở một issue và ghi cách nói đúng hơn.
+**Does something read oddly in your language?** Most translations have not been checked by a native speaker yet. Open an issue with a better wording.
 
-## Dành cho lập trình viên
+## Build from source
 
 ```bash
-./install.sh --from-source           # tự build rồi cài
-bash scripts/build-app.sh            # dist/ThermoPeek.app, .zip và .dmg cho cả chip Apple và Intel
-bash scripts/build-app.sh --native   # chỉ cho máy này, nhanh hơn
-bash scripts/test.sh                 # chạy kiểm thử
+./install.sh --from-source           # build it and install it
+bash scripts/build-app.sh            # dist/ThermoPeek.app, .zip and .dmg for Apple silicon and Intel
+bash scripts/build-app.sh --native   # this Mac only, faster
+bash scripts/test.sh                 # run the tests
 ```
 
-Không cần Xcode, chỉ cần Command Line Tools. Xem thêm [CONTRIBUTING.md](CONTRIBUTING.md) (tiếng Anh).
+You do not need Xcode, only the Command Line Tools. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Giấy phép
+## Licence
 
 [MIT](LICENSE)
