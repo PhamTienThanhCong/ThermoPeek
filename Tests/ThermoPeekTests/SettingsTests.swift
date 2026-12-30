@@ -9,7 +9,7 @@ import ThermoPeekCore
         #expect(settings.pins == [.cpu], comment)
         #expect(settings.unit == .celsius, comment)
         #expect(settings.alertEnabled == false, comment)
-        #expect(settings.language == .system, comment)
+        #expect(settings.language == .english, comment)
         #expect(settings.hasUsedPin == false, comment)
         #expect(settings.hasLaunched == false, comment)
     }

@@ -19,8 +19,8 @@ Your Mac's CPU temperature in the menu bar, readable at a glance. Free and open 
 - Click it for a plain word (Cool, Warm, Hot or Very hot), a chart of the last 10 minutes, and GPU, SSD, battery, fan, CPU load and memory. Anything your Mac does not report stays hidden.
 - A notification when the CPU gets very hot, from 95°C (off by default, turn it on in Settings).
 - Celsius or Fahrenheit, light and dark.
-- 10 languages, chosen to match your Mac: English, Vietnamese, German, Spanish, French, Italian, Portuguese (Brazil),
-  Simplified Chinese, Japanese and Korean.
+- 10 languages. It starts in English, and you can switch in Settings to Vietnamese, German, Spanish, French, Italian,
+  Portuguese (Brazil), Simplified Chinese, Japanese or Korean, or let it follow your Mac.
 
 ## Install
 

@@ -19,7 +19,7 @@ Xem nhiệt độ CPU của máy Mac ngay trên thanh menu, liếc một cái l�
 - Bấm vào để xem máy đang Mát, Ấm, Nóng hay Rất nóng, biểu đồ 10 phút qua, cùng GPU, SSD, pin, quạt, mức tải CPU và bộ nhớ. Máy không có cảm biến nào thì mục đó tự ẩn.
 - Báo cho bạn khi CPU rất nóng, từ 95° (tắt sẵn, bật trong Cài đặt).
 - Độ C hoặc độ F, giao diện sáng và tối theo máy.
-- 10 ngôn ngữ, tự chọn theo máy: Việt, Anh, Đức, Tây Ban Nha, Pháp, Ý, Bồ Đào Nha (Brazil), Trung giản thể, Nhật, Hàn.
+- 10 ngôn ngữ, mặc định là tiếng Anh, đổi được trong Cài đặt: Việt, Anh, Đức, Tây Ban Nha, Pháp, Ý, Bồ Đào Nha (Brazil), Trung giản thể, Nhật, Hàn.
 
 ## Cách cài
 
@@ -40,6 +40,10 @@ Vài giây sau ThermoPeek tự mở. Muốn cập nhật, chạy lại đúng d�
 1. **[Tải ThermoPeek.dmg](https://github.com/PhamTienThanhCong/ThermoPeek/releases/latest/download/ThermoPeek.dmg)**, mở ra rồi kéo ThermoPeek vào Applications.
 2. Mở ThermoPeek. macOS sẽ cảnh báo vì ứng dụng chưa được Apple công chứng: bấm **Xong**, đừng bấm **Chuyển vào Thùng rác**.
 3. Vào **Cài đặt hệ thống > Quyền riêng tư & Bảo mật**, kéo xuống phần **Bảo mật**, bấm **Vẫn mở** rồi xác nhận. Chỉ phải làm một lần cho mỗi bản tải về.
+
+### Đổi sang tiếng Việt
+
+ThermoPeek mở lần đầu bằng tiếng Anh. Bấm vào số nhiệt độ trên thanh menu, chọn **Settings**, rồi ở mục **Language** chọn **Tiếng Việt**.
 
 ## Ghim lên thanh menu
 

@@ -11,7 +11,7 @@ enum LanguageChoice: String, CaseIterable {
 
     var strings: Strings {
         switch self {
-        case .system: return Self.best(for: Locale.preferredLanguages, region: Locale.current.region?.identifier).strings
+        case .system: return Self.best(for: Locale.preferredLanguages).strings
         case .german: return .german
         case .english: return .english
         case .spanish: return .spanish
@@ -27,17 +27,15 @@ enum LanguageChoice: String, CaseIterable {
 
     /// The first of the user's languages that the app speaks. The script has to match as well:
     /// someone who reads traditional Chinese should not get simplified.
-    static func best(for preferred: [String], region: String?) -> LanguageChoice {
-        let spoken = preferred.compactMap { identifier in
+    static func best(for preferred: [String]) -> LanguageChoice {
+        let spoken = preferred.lazy.compactMap { identifier in
             let wanted = Locale.Language(identifier: identifier)
             return languages.first {
                 let language = $0.strings.locale.language
                 return language.languageCode == wanted.languageCode && language.script == wanted.script
             }
         }
-        let first = spoken.first ?? .english
-        // Many Macs in Vietnam run in English, so there the region and the other languages count as well.
-        return first == .english && (region == "VN" || spoken.contains(.vietnamese)) ? .vietnamese : first
+        return spoken.first ?? .english
     }
 }
 

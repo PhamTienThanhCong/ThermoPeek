@@ -4,33 +4,30 @@ import ThermoPeekCore
 @testable import ThermoPeek
 
 @Suite struct LanguageTests {
+    /// Only when the user picks "System": a new installation is in English.
     @Test(arguments: [
-        (["fr-FR", "en-FR"], "FR", LanguageChoice.french),
-        (["de-AT"], "AT", .german),
-        (["it"], nil, .italian),
-        (["es-419"], "MX", .spanish),
-        (["pt-PT"], "PT", .portuguese),
-        (["ja-JP", "en-JP"], "JP", .japanese),
-        (["ko-KR"], "KR", .korean),
-        (["zh-Hans-CN"], "CN", .chineseSimplified),
-        (["zh-Hans-SG"], "SG", .chineseSimplified),
+        (["fr-FR", "en-FR"], LanguageChoice.french),
+        (["de-AT"], .german),
+        (["it"], .italian),
+        (["es-419"], .spanish),
+        (["pt-PT"], .portuguese),
+        (["vi-VN"], .vietnamese),
+        (["ja-JP", "en-JP"], .japanese),
+        (["ko-KR"], .korean),
+        (["zh-Hans-CN"], .chineseSimplified),
+        (["zh-Hans-SG"], .chineseSimplified),
+        (["en-VN"], .english),
+        (["en-US", "vi-US"], .english),
         // Not spoken: the next language counts, and English at the end.
-        (["nl-NL", "de-NL"], "NL", .german),
-        (["zh-Hant-TW", "ja-TW"], "TW", .japanese),
-        (["zh-HK"], "HK", .english),
-        (["nl-NL"], "NL", .english),
-        ([], nil, .english),
-        (["not a language"], nil, .english),
-        // English Macs in Vietnam, or with Vietnamese as a second language.
-        (["en-US"], "US", .english),
-        (["en-VN"], "VN", .vietnamese),
-        (["en-US", "vi-US"], "US", .vietnamese),
-        (["vi"], nil, .vietnamese),
-        // Someone in Vietnam who chose another language gets it.
-        (["ko-VN", "en-VN"], "VN", .korean),
-    ] as [([String], String?, LanguageChoice)])
-    func followsTheMac(preferred: [String], region: String?, expected: LanguageChoice) {
-        #expect(LanguageChoice.best(for: preferred, region: region) == expected)
+        (["nl-NL", "de-NL"], .german),
+        (["zh-Hant-TW", "ja-TW"], .japanese),
+        (["zh-HK"], .english),
+        (["nl-NL"], .english),
+        ([], .english),
+        (["not a language"], .english),
+    ] as [([String], LanguageChoice)])
+    func systemFollowsTheMac(preferred: [String], expected: LanguageChoice) {
+        #expect(LanguageChoice.best(for: preferred) == expected)
     }
 
     @Test func explicitChoiceWins() {
@@ -51,7 +48,7 @@ import ThermoPeekCore
         let file = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Resources/Info.plist")
         let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil) as? [String: Any]
         let listed = try #require(plist?["CFBundleLocalizations"] as? [String])
-        #expect(Set(listed.map { LanguageChoice.best(for: [$0], region: nil) }) == Set(LanguageChoice.languages))
+        #expect(Set(listed.map { LanguageChoice.best(for: [$0]) }) == Set(LanguageChoice.languages))
         #expect(listed.count == LanguageChoice.languages.count)
     }
 

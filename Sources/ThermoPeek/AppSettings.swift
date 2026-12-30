@@ -49,7 +49,7 @@ final class AppSettings {
         }
         unit = stored(.unit).flatMap(TemperatureUnit.init(rawValue:)) ?? .celsius
         alertEnabled = stored(.alertEnabled) ?? false
-        language = stored(.language).flatMap(LanguageChoice.init(rawValue:)) ?? .system
+        language = stored(.language).flatMap(LanguageChoice.init(rawValue:)) ?? .english
         hasUsedPin = stored(.hasUsedPin) ?? false
         hasLaunched = stored(.hasLaunched) ?? false
     }
